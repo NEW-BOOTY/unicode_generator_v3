@@ -1,0 +1,2 @@
+2026-04-14 03:55:27,994 INFO     worker — Database tables initialised
+2026-04-14 03:55:28,284 INFO     worker — Worker started (DB polling mode) — Redis not available

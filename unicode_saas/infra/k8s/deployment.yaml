@@ -1,0 +1,99 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unicode-api
+  labels:
+    app: unicode
+    component: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: unicode
+      component: api
+  template:
+    metadata:
+      labels:
+        app: unicode
+        component: api
+    spec:
+      containers:
+      - name: api
+        image: unicode-saas:latest
+        command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            cpu:    "250m"
+            memory: "256Mi"
+          limits:
+            cpu:    "1000m"
+            memory: "512Mi"
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unicode-secrets
+              key: database-url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: unicode-secrets
+              key: redis-url
+        - name: JWT_PRIVATE_KEY_PATH
+          value: "/secrets/private.pem"
+        - name: JWT_PUBLIC_KEY_PATH
+          value: "/secrets/public.pem"
+        volumeMounts:
+        - name: jwt-keys
+          mountPath: /secrets
+          readOnly: true
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      volumes:
+      - name: jwt-keys
+        secret:
+          secretName: unicode-jwt-keys
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unicode-api
+spec:
+  selector:
+    app: unicode
+    component: api
+  ports:
+  - port: 8000
+    targetPort: 8000
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: unicode-api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: unicode-api
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70

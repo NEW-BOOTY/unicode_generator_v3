@@ -1,0 +1,31 @@
+[0;36m[03:51:38][0m Python: python3.12 (Python 3.12.13)
+[0;36m[03:51:38][0m === BOOTSTRAP ===
+[0;36m[03:51:38][0m Scaffolding .env …
+[0;32m[03:51:39] ✓[0m .env written — review and edit before production use
+[0;36m[03:51:39][0m Creating virtual environment …
+[0;32m[03:51:47] ✓[0m venv created at /Volumes/IAmCdRom/unicode_generator_v3/unicode_saas/.venv
+[0;32m[03:51:47] ✓[0m venv activated
+[0;36m[03:51:48][0m Installing Python dependencies …
+[0;32m[03:52:46] ✓[0m Python dependencies installed
+[0;36m[03:52:46][0m Generating RSA-4096 key pair …
+[0;32m[03:52:48] ✓[0m RSA-4096 key pair written to /Volumes/IAmCdRom/unicode_generator_v3/unicode_saas/keys
+[0;32m[03:52:48] ✓[0m Bootstrap complete. Edit .env then run:  bash manage.sh --run
+[0;36m[03:55:19][0m Python: python3.12 (Python 3.12.13)
+[0;36m[03:55:19][0m === RUN (native mode — Docker not required) ===
+[0;32m[03:55:19] ✓[0m venv activated
+[0;36m[03:55:20][0m Starting API on port 8000 …
+[0;32m[03:55:20] ✓[0m API started (pid 89653) — logs: /Volumes/IAmCdRom/unicode_generator_v3/unicode_saas/logs/api.log
+[0;36m[03:55:21][0m Starting Gateway on port 9000 …
+[0;32m[03:55:21] ✓[0m Gateway started (pid 89661) — logs: /Volumes/IAmCdRom/unicode_generator_v3/unicode_saas/logs/gateway.log
+[0;36m[03:55:22][0m Starting Worker …
+[0;32m[03:55:22] ✓[0m Worker started (pid 89668) — logs: /Volumes/IAmCdRom/unicode_generator_v3/unicode_saas/logs/worker.log
+[0;36m[03:55:22][0m Starting Dashboard dev server (port 3000) …
+[0;32m[03:55:22] ✓[0m Dashboard started (pid 89675) — http://localhost:3000
+[0;36m[03:55:37][0m Python: python3.12 (Python 3.12.13)
+[0;36m[03:55:37][0m === SECURITY AUDIT ===
+[0;32m[03:55:37] ✓[0m RSA private key present
+[0;32m[03:55:38] ✓[0m Private key permissions: 600
+[0;32m[03:55:38] ✓[0m RSA public key present
+[0;32m[03:55:38] ✓[0m .env present
+[0;36m[03:55:38][0m Scanning for hardcoded secrets …
+[0;31m[03:55:38] ✗[0m FAIL: Possible hardcoded secrets detected

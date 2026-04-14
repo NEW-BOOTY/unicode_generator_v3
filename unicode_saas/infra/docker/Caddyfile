@@ -1,0 +1,16 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+# Caddy reverse proxy — TLS handled automatically
+{
+  email admin@example.com
+}
+
+yourdomain.com {
+  handle /api/* {
+    reverse_proxy gateway:9000
+  }
+  handle /* {
+    root * /srv/dashboard
+    file_server
+    try_files {path} /index.html
+  }
+}
